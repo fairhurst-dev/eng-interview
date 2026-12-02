@@ -1,0 +1,36 @@
+{
+  "name": "provider-sync-interview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-assisted integrations engineering interview exercise",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@11.19.0",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "build": "tsc",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check && pnpm build && pnpm test"
+  },
+  "dependencies": {
+    "express": "4.22.1"
+  },
+  "devDependencies": {
+    "@swc/core": "1.15.26",
+    "@swc/jest": "0.2.39",
+    "@types/express": "5.0.6",
+    "@types/jest": "30.0.0",
+    "@types/node": "24.10.1",
+    "@types/supertest": "6.0.3",
+    "jest": "30.2.0",
+    "prettier": "3.6.2",
+    "supertest": "7.1.4",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3"
+  }
+}
