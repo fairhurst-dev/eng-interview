@@ -1,5 +1,5 @@
 import express, { Express, Request } from "express";
-import { NormalizedAccount } from "./domain/account";
+import { AccountType, NormalizedAccount } from "./domain/account";
 import { ProviderAuthError, ProviderUnavailableError } from "./domain/errors";
 import { createMockProviderRouter } from "./provider/mockProvider";
 import { syncProvider, SyncProviderOptions } from "./client/providerClient";
@@ -7,6 +7,18 @@ import { syncProvider, SyncProviderOptions } from "./client/providerClient";
 export type SyncFunction = (
   options: SyncProviderOptions,
 ) => Promise<NormalizedAccount[]>;
+
+const ACCOUNT_TYPES: readonly AccountType[] = [
+  "401K",
+  "403B",
+  "457B",
+  "IRA",
+  "UNKNOWN",
+];
+
+function isAccountType(value: unknown): value is AccountType {
+  return typeof value === "string" && ACCOUNT_TYPES.includes(value as AccountType);
+}
 
 function requestBaseUrl(req: Request): string {
   return `${req.protocol}://${req.get("host")}`;
@@ -67,8 +79,22 @@ export function createApp(sync: SyncFunction = syncProvider): Express {
     }
   });
 
-  app.get("/accounts", (_req, res) => {
-    res.json({ accounts });
+  app.get("/accounts", (req, res) => {
+    const accountType = req.query.accountType;
+
+    if (accountType === undefined) {
+      res.json({ accounts });
+      return;
+    }
+
+    if (!isAccountType(accountType)) {
+      res.status(400).json({ error: "Invalid accountType" });
+      return;
+    }
+
+    res.json({
+      accounts: accounts.filter((account) => account.accountType === accountType),
+    });
   });
 
   return app;

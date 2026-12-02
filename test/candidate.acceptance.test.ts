@@ -12,7 +12,7 @@ import { startTestServer, TestServer } from "./helpers/testServer";
  * observable behavior, not a required implementation. Add focused tests of your
  * own as you discover edge cases.
  */
-describe.skip("candidate acceptance scenarios", () => {
+describe("candidate acceptance scenarios", () => {
   describe("Task 1: filter synced accounts by type", () => {
     it("returns only accounts of the requested type", async () => {
       const sync: SyncFunction = async () => [
